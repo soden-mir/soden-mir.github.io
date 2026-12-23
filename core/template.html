@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- ページタイトルと説明文を書き換える -->
+    <title>送電世界 - PAGE_TITLE</title>
+    <meta name="description" content="ページの説明文">
+
+    <!-- OGP（必要に応じて URL と説明文を更新する） -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="送電世界 - PAGE_TITLE">
+    <meta property="og:description" content="ページの説明文">
+    <meta property="og:image" content="https://soden-mir.github.io/assets/image/brand/ogp.png">
+    <meta property="og:url" content="https://soden-mir.github.io/">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- 共通 CSS 読込順（@import 禁止・必ず並列 <link> でこの順にする） -->
+    <link rel="stylesheet" href="/assets/palette/palette.css">
+    <link rel="stylesheet" href="/core/theme.css">
+    <link rel="stylesheet" href="/core/base.css">
+    <!-- ページ固有 CSS（ある場合のみコメントを外して読み込む） -->
+    <!-- <link rel="stylesheet" href="style.css"> -->
+
+    <!-- 共通サイト台帳とナビシェル -->
+    <script src="/core/site.js" defer></script>
+    <script src="/core/shell.js" defer></script>
+    <!-- ページ固有 JS（ある場合のみコメントを外す） -->
+    <!-- <script src="script.js" defer></script> -->
+</head>
+<body>
+    <!-- 共通ページヘッダー（スクロール追従にする場合は class="site-header sticky"） -->
+    <header class="site-header">
+        <div class="logo">PAGE<em>_TITLE</em></div>
+        <div class="tagline">ページのサブタイトルや一行説明</div>
+    </header>
+
+    <!-- メインコンテンツ（広めにする場合は class="page-content wide"） -->
+    <main class="page-content">
+        <section class="panel">
+            <div class="panel-head">SECTION</div>
+            <div class="panel-body">
+                <h2 class="section-title">HEADING</h2>
+                <p>ここに本文やツール UI を配置します。</p>
+                <hr class="divider">
+                <a class="btn" href="/">HOME へ戻る</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,74 @@
+/* ============================================================
+   送電世界 共通デザイントークン & フォント定義（core/theme.css）
+   読込順:
+     1. /assets/palette/palette.css（第1層: プリミティブ色パレット --pal-*）
+     2. /core/theme.css             （第2層: 意味色トークン・フォント定義）
+     3. /core/base.css              （共通コンポーネント・上部シェル）
+     4. ページ固有 CSS
+   ※ @import は直列化するため使用禁止。必ず並列 <link> で読み込む。
+
+   ビットマップフォントは等倍の整数倍だけ、line-height / letter-spacing は
+   整数 px を用いること。
+   ============================================================ */
+
+/* ── 共通 @font-face（/assets/font/ へ集約） ── */
+@font-face {
+    font-family: 'TenoText 8x8';
+    src: url('/assets/font/TenoText 8x8.otf') format('opentype');
+}
+@font-face {
+    font-family: 'TenoText 7x13';
+    src: url('/assets/font/TenoText 7x13.otf') format('opentype');
+}
+@font-face {
+    font-family: 'PixelMplus12';
+    src: url('/assets/font/PixelMplus12-Regular.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'MaruMinya';
+    src: url('/assets/font/x12y12pxMaruMinya.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'MaruMonica';
+    src: url('/assets/font/x12y16pxMaruMonica.ttf') format('truetype');
+}
+
+/* ── 意味色トークン（2層構造: 将来的に /assets/palette/palette.css の var(--pal-*) へ差し替え可能） ── */
+:root {
+    /* ベース・面・境界 */
+    --bg:        #ffffff; /* 将来例: var(--pal-sweetie-16-12) */
+    --panel:     #f5f8fa;
+    --panel2:    #eaf0f4;
+    --border:    #99bbcc; /* 将来例: var(--pal-sweetie-16-13) */
+    --border2:   #ccdde6;
+
+    /* 文字色 */
+    --text:      #333355; /* 将来例: var(--pal-sweetie-16-15) */
+    --sub:       #556688; /* 将来例: var(--pal-sweetie-16-14) */
+    --muted:     #aabbcc;
+
+    /* アクセント・状態色 */
+    --accent:    #227777; /* 将来例: var(--pal-sweetie-16-7) */
+    --accent2:   #115555;
+    --hover:     #eef5f5;
+    --danger:    #993333;
+    --danger2:   #662222;
+    --success:   #2e8b47;
+    --success2:  #1c5c2d;
+
+    /* 出力領域専用（ドット絵キャンバス / ASCIIアート出力欄） */
+    --canvas-bg: #111111;
+    --output-bg: #1a1d28;
+    --output-fg: #c8cfe8;
+
+    /* 形状・書体 */
+    --radius:       3px;
+    --font-mono:    'MaruMinya', 'PixelMplus12', 'Courier New', monospace;
+    --font-heading: 'TenoText 8x8', var(--font-mono);
+    --font-body:    'MaruMinya', var(--font-mono);
+    /* 本文専用の日本語ゴシック（POEM / POLICY など）。UI側の --font-body とは別枠 */
+    --font-read:    'M PLUS 2', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+
+    /* ドット絵フォントは太字を持たないため、合成ボールドによる滲みを抑止 */
+    font-synthesis: none;
+}

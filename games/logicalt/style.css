@@ -1,0 +1,163 @@
+/* ============================================================
+   LOGICALT — style.css（UX 2A：BUILD / PLAY / FILE の場面で分ける。ふつうの Web UI の作り）
+   画面 = キャンバス（上） + 場面の欄（下） + ステータスの帯（1行）
+   回路そのものは補間なし・整数倍（#screen）。UI はシステムフォント・線画アイコン。
+   変数はすべて --pc- で始める（SODENMIR の theme.css の --bg / --sub などとぶつけないため）
+   ============================================================ */
+
+:root {
+  --pc-bg: #1b1d22;       /* いちばん奥（タブ・帯） */
+  --pc-panel: #23262d;    /* 欄の面 */
+  --pc-panel2: #2b2f37;   /* ボタン・カードの面 */
+  --pc-line: #353a44;     /* 区切り線 */
+  --pc-fg: #e6e8ec;       /* 文字 */
+  --pc-sub: #9aa1ad;      /* 見出し・説明 */
+  --pc-edge: #444a55;     /* 枠・スライダーの溝 */
+  --pc-hover: #30343c;
+  --pc-accent: #5b9dff;   /* 選択中 */
+  --pc-run: #3fb950;      /* RUN */
+  --pc-pause: #e0a526;    /* PAUSE */
+  --pc-back: #e0904c;     /* BACK（HOLE の色に寄せた橙） */
+  --pc-radius: 6px;
+}
+
+/* ============ 土台 ============ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { height: 100%; overflow: hidden; }
+body {
+  height: 100%; display: flex; flex-direction: column;
+  overflow-x: auto; overflow-y: hidden;          /* 1280px より狭いときは、縮めずに横へスクロール */
+  background: #000; color: var(--pc-fg);
+  font-family: system-ui, "Segoe UI", "Yu Gothic UI", "Hiragino Sans", sans-serif; font-size: 13px; line-height: 1.4;
+}
+button, input { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+.sub { color: var(--pc-sub); }
+
+/* ============ 部品 ============ */
+.b {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: none;
+  height: 30px; padding: 0 10px; border-radius: var(--pc-radius);
+  background: var(--pc-panel2); color: var(--pc-fg); border: 1px solid transparent;
+  cursor: pointer; white-space: nowrap; transition: background .12s, color .12s;
+}
+.b:hover:not(:disabled):not(.on) { background: var(--pc-hover); border-color: var(--pc-edge); }
+.b.on { background: var(--pc-accent); color: #fff; }
+.b:disabled { opacity: .38; cursor: default; }
+.ic-b { width: 32px; padding: 0; }
+svg.ic { width: 18px; height: 18px; flex: none; }
+.chip { display: block; flex: none; width: 14px; height: 14px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.15); }
+.chip.eraser { background: linear-gradient(45deg, transparent 45%, var(--pc-sub) 45%, var(--pc-sub) 55%, transparent 55%) !important;
+  box-shadow: inset 0 0 0 1.5px var(--pc-sub); }
+
+.seg { display: inline-flex; background: var(--pc-bg); border-radius: var(--pc-radius); padding: 2px; gap: 2px; }
+.seg > .b { height: 26px; background: transparent; }
+.seg > .b.on { background: var(--pc-accent); }
+
+/* スライダー（ui.js の自前スライダー） */
+.sld { position: relative; flex: none; height: 30px; cursor: pointer; }
+.sld .trk { position: absolute; left: 2px; right: 2px; top: 13px; height: 4px; border-radius: 2px; background: var(--pc-edge); }
+.sld .thm { position: absolute; left: 0; top: 8px; width: 14px; height: 14px; margin-left: -4px; border-radius: 50%; background: var(--pc-fg); box-shadow: 0 1px 3px rgba(0,0,0,.5); }
+#tpsSld { width: 140px; }
+#otherSld { width: 76px; }
+#glowSld, #otherSld2 { width: 104px; }
+
+.num { width: 56px; height: 30px; padding: 0 8px; border-radius: var(--pc-radius); background: var(--pc-bg); border: 1px solid var(--pc-edge); outline: none; text-align: right; }
+.num.g { width: 42px; }
+.num:focus { border-color: var(--pc-accent); }
+input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--pc-accent); cursor: pointer; }
+label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap; }
+
+/* ============ キャンバス ============ */
+#canvasStack { position: relative; flex: 1 1 auto; min-width: 1280px; min-height: 0; overflow: hidden; }
+#screen { position: absolute; left: 0; top: 0; image-rendering: pixelated; cursor: crosshair; touch-action: none; }
+body[data-mode="RUN"] #screen, body[data-mode="PAUSE"] #screen { cursor: default; }
+.toast { display: none; position: absolute; right: 12px; bottom: 12px; z-index: 40; padding: 8px 14px; border-radius: 8px;
+  background: var(--pc-panel); box-shadow: 0 6px 24px rgba(0,0,0,.5); white-space: pre; pointer-events: none; }
+.toast.error { color: #ff8a80; }
+.selsize { position: absolute; left: 0; top: 0; z-index: 5; padding: 1px 6px; border-radius: 4px; background: var(--pc-panel); font-size: 12px; white-space: pre; pointer-events: none; }
+
+/* ============ 場面の欄 ============ */
+.deck { flex: none; display: flex; min-width: 1280px; height: 184px; background: var(--pc-panel); border-top: 3px solid var(--pc-line); }
+body[data-mode="RUN"] .deck { border-top-color: var(--pc-run); }
+body[data-mode="PAUSE"] .deck { border-top-color: var(--pc-pause); }
+
+.tabs { flex: none; display: flex; flex-direction: column; gap: 4px; width: 104px; padding: 8px; background: var(--pc-bg); }
+.tab { flex: 1; border: 0; border-radius: 8px; background: transparent; color: var(--pc-sub); cursor: pointer; text-align: left;
+  padding: 0 12px; font-size: 14px; font-weight: 600; letter-spacing: .04em; }
+.tab:hover { background: var(--pc-hover); color: var(--pc-fg); }
+body[data-tab="BUILD"] .tab[data-tab="BUILD"], body[data-tab="FILE"] .tab[data-tab="FILE"] { background: var(--pc-accent); color: #fff; }
+body[data-tab="PLAY"] .tab[data-tab="PLAY"] { background: var(--pc-run); color: #0b1a0e; }
+body[data-tab="PLAY"][data-mode="PAUSE"] .tab[data-tab="PLAY"] { background: var(--pc-pause); color: #1a1405; }
+
+.page { flex: 1; display: flex; overflow: hidden; }
+.grp { padding: 10px 10px; border-right: 1px solid var(--pc-line); }
+.grp h3 { font-size: 11px; font-weight: 600; letter-spacing: .08em; color: var(--pc-sub); margin-bottom: 8px; white-space: nowrap; text-transform: uppercase; }
+.row { display: flex; align-items: center; gap: 4px; min-height: 30px; margin-bottom: 2px; }
+.w { width: 40px; }
+.val { width: 32px; color: var(--pc-sub); }
+
+/* BUILD */
+.parts { display: grid; grid-template-columns: repeat(5, 82px); gap: 4px; }
+.parts .b { justify-content: flex-start; height: 30px; padding: 0 6px; gap: 6px; font-size: 12px; }
+.parts .k { color: var(--pc-sub); font-size: 11px; width: 8px; }
+.parts .b.on .k { color: rgba(255,255,255,.7); }
+.lamps { display: grid; grid-template-columns: repeat(16, 24px); gap: 2px; margin-top: 6px; }
+.lamps button { width: 24px; height: 26px; padding: 4px 3px; border-radius: 6px; background: transparent; border: 2px solid transparent; cursor: pointer; }
+.lamps button i { display: block; width: 14px; height: 14px; border-radius: 3px; }
+.lamps button.on { border-color: var(--pc-fg); }
+.lamps button:disabled { cursor: default; }
+#lampGrp[data-off] { opacity: .35; }
+#shapes { display: grid; grid-template-columns: repeat(3, 34px); gap: 4px; margin-bottom: 6px; }
+#shapes .b { width: 34px; height: 32px; padding: 0; }
+#editRow { display: grid; grid-template-columns: repeat(5, 32px); gap: 4px; margin-bottom: 6px; }
+#editRow .b { width: 32px; }
+#editRow2 { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; gap: 4px 8px; }
+
+/* PLAY */
+.big .b { height: 52px; min-width: 96px; font-size: 14px; font-weight: 600; }
+body[data-mode="RUN"] #runRow [data-run="RUN"] { background: var(--pc-run); color: #0b1a0e; }
+body[data-mode="PAUSE"] #runRow [data-run="PAUSE"] { background: var(--pc-pause); color: #1a1405; }
+
+/* FILE */
+.cards { display: flex; gap: 10px; padding: 12px; }
+.card { width: 196px; padding: 10px; border-radius: 10px; background: var(--pc-panel2); display: flex; flex-direction: column; gap: 6px; }
+.card strong { font-size: 14px; }
+.card p { color: var(--pc-sub); font-size: 12px; flex: 1; }
+.card .b { align-self: flex-start; background: var(--pc-accent); color: #fff; }
+
+/* ============ ステータスの帯 ============ */
+.status { flex: none; display: flex; align-items: center; gap: 14px; min-width: 1280px; height: 32px; padding: 0 10px;
+  background: var(--pc-bg); border-top: 1px solid var(--pc-line); white-space: nowrap; font-size: 12px; }
+.status .b { height: 24px; }
+.status .ic-b { width: 26px; }
+.deck-tgl { width: 76px; font-size: 11px; font-weight: 600; letter-spacing: .04em; }
+body[data-deck="closed"] .deck { display: none; }   /* 欄を閉じた分だけキャンバスが伸びる（main.js の ResizeObserver が拾う） */
+.hint { flex: 1; min-width: 0; overflow: hidden; color: var(--pc-sub); white-space: pre; }
+.state, .layer, .unknown { padding: 1px 8px; border-radius: 10px; background: var(--pc-panel2); font-weight: 600; font-size: 11px; }
+body[data-mode="RUN"] .state { background: var(--pc-run); color: #0b1a0e; }
+body[data-mode="PAUSE"] .state { background: var(--pc-pause); color: #1a1405; }
+body[data-layer="BACK"] .layer { background: var(--pc-back); color: #1a1005; }
+.unknown { background: #5a2a2a; color: #ffb4ab; }
+
+/* ============ サイト共通の上部タブとの取り合い ============ */
+/* サイト版では menu.js が body の先頭に上部タブを差し込む（Sandbox では対象が無く、何も起きない）。
+   上部タブは body（縦の flex）の1段で、縮めない。文字の設定はアプリ用なので、上部タブは他のページ（theme.css の body）と同じに戻す */
+#sodenmir-topbar, #sodenmir-mobile-nav {
+  flex: none; color: var(--text);
+  font-family: var(--font-body); font-size: 12px; line-height: 16px;
+}
+
+/* ============ 第14段：View の2列・グリッド幅の ▲▼・全画面 ============ */
+.cols { display: flex; gap: 10px; }
+.col { display: flex; flex-direction: column; }
+.gsize { display: inline-flex; align-items: center; gap: 2px; }
+.spin { display: inline-flex; flex-direction: column; gap: 1px; }
+.spin button { width: 18px; height: 14px; padding: 0; border: 0; border-radius: 3px; background: var(--pc-panel2); color: var(--pc-sub);
+  font-size: 8px; line-height: 14px; cursor: pointer; }
+.spin button:hover { background: var(--pc-hover); color: var(--pc-fg); }
+.w2 { width: 60px; white-space: nowrap; }
+.col .seg > .b { padding: 0 8px; }
+/* 全画面のとき、サイト版の上部タブを出さない（Sandbox では対象が無く、何も起きない） */
+body[data-full="1"] #sodenmir-topbar, body[data-full="1"] #sodenmir-mobile-nav { display: none; }
+#editRow2 > .b { grid-column: 1 / -1; justify-self: start; }   /* Done placing が出ても、Change の幅を広げない */

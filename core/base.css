@@ -1,0 +1,465 @@
+/* ============================================================
+   送電世界 共通ベーススタイル & 上部ナビシェル（core/base.css）
+   core/theme.css の直後に読み込む。
+   ============================================================ */
+
+/* ── リセット・基本レイアウト ── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 12px;
+    line-height: 16px;
+    margin: 0;
+}
+
+img {
+    image-rendering: pixelated;
+}
+
+/* ── ページヘッダー ── */
+.site-header {
+    border-bottom: 2px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 16px;
+}
+.site-header.sticky {
+    position: sticky;
+    top: var(--sodenmir-topbar-h, 56px);
+    z-index: 100;
+    background: var(--bg);
+}
+/* TenoText 8x8 は 8 の倍数（8 / 16 / 24）かつ font-weight 指定なしで使用 */
+.site-header .logo {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    line-height: 24px;
+    color: var(--accent);
+    letter-spacing: 3px;
+}
+.site-header .logo em {
+    color: var(--text);
+    font-style: normal;
+}
+.site-header .tagline {
+    font-family: var(--font-body);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--sub);
+    letter-spacing: 1px;
+}
+
+/* ── ページ本文コンテナ ── */
+.page-content {
+    padding: 20px;
+    max-width: 960px;
+    margin: 0 auto;
+}
+.page-content.wide {
+    max-width: 1100px;
+}
+
+/* ── パネル / セクション ── */
+.panel {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    border-radius: var(--radius);
+}
+.panel-head {
+    font-family: var(--font-heading);
+    font-size: 8px;
+    line-height: 8px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    background: var(--panel2);
+    border-bottom: 1px solid var(--border);
+    padding: 5px 10px;
+}
+.panel-body {
+    padding: 12px;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 16px;
+    line-height: 16px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    color: var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin-bottom: 12px;
+}
+
+/* ── ボタン ── */
+.btn {
+    display: inline-block;
+    padding: 8px 14px;
+    background: var(--accent);
+    color: #fff;
+    border: 1px solid var(--accent2);
+    border-radius: var(--radius);
+    font-family: var(--font-body);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 2px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.1s;
+}
+.btn:hover {
+    background: var(--accent2);
+    color: #fff;
+}
+.btn:active {
+    opacity: 0.85;
+}
+.btn.secondary {
+    background: transparent;
+    color: var(--accent);
+    border-color: var(--accent);
+}
+.btn.secondary:hover {
+    background: var(--hover);
+    color: var(--accent2);
+}
+
+/* ── ステータス風ラベル / タグ ── */
+.status-line {
+    font-family: var(--font-body);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--sub);
+    padding: 3px 6px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    letter-spacing: 1px;
+    display: inline-block;
+}
+
+.tag {
+    font-family: var(--font-body);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--accent2);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 2px 6px;
+    letter-spacing: 1px;
+    border-radius: var(--radius);
+    display: inline-block;
+}
+
+/* ── リンク / 区切り線 ── */
+a {
+    color: var(--accent);
+}
+a:hover {
+    color: var(--accent2);
+}
+hr.divider {
+    border: none;
+    border-top: 1px solid var(--border2);
+    margin: 10px 0;
+}
+
+/* ============================================================
+   共通シェル（上部ナビ #sodenmir-topbar）
+   ============================================================ */
+#sodenmir-topbar {
+    box-sizing: border-box;
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 16px;
+    min-height: 56px;
+    background-color: #6688CC;
+    background-image: url('/assets/image/topbar/tile.png');
+    background-repeat: repeat-x;
+    background-position: left bottom;
+    image-rendering: pixelated;
+    border-bottom: 2px solid #A9D9D0;
+    font-family: 'MaruMonica', 'PixelMplus12', monospace;
+    line-height: 16px;
+}
+
+#sodenmir-topbar.sodenmir-halloween {
+    background-image: url('/assets/image/topbar/tile_halloween.png');
+}
+
+#sodenmir-topbar.sodenmir-sandbox {
+    background-image: url('/assets/image/topbar/tile_sandbox.png');
+}
+
+#sodenmir-topbar * {
+    box-sizing: border-box;
+}
+
+#sodenmir-topbar .sodenmir-top-icon,
+#sodenmir-topbar .sodenmir-row-icon,
+#sodenmir-topbar .sodenmir-brand-icon,
+.sodenmir-top-icon,
+.sodenmir-row-icon {
+    box-sizing: content-box;
+}
+
+.sodenmir-branding {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.sodenmir-brand-icon {
+    width: 32px;
+    height: 32px;
+    display: block;
+    border: 1px solid #038C7F;
+    background: #fff;
+    image-rendering: pixelated;
+}
+
+.sodenmir-brand-banner {
+    width: 196px;
+    height: 48px;
+    display: block;
+    image-rendering: pixelated;
+}
+
+#sodenmir-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.sodenmir-top-item,
+.sodenmir-group-summary {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px;
+    text-decoration: none;
+    border: 1px dotted var(--border);
+    background-color: rgba(255, 255, 255, 0.75);
+    cursor: pointer;
+    list-style: none;
+    font-family: 'MaruMonica', 'PixelMplus12', monospace;
+    font-size: 16px;
+    line-height: 16px;
+    color: var(--sub);
+}
+.sodenmir-group-summary::-webkit-details-marker {
+    display: none;
+}
+
+.sodenmir-top-item:hover,
+.sodenmir-group-summary:hover {
+    background-color: var(--border);
+    border-style: solid;
+    color: var(--text);
+}
+
+.sodenmir-top-item.active {
+    background-color: var(--text);
+    border: 1px solid var(--border);
+}
+.sodenmir-top-item.active .sodenmir-top-text {
+    color: #FFFFFF;
+}
+
+.sodenmir-top-icon {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    image-rendering: pixelated;
+    flex-shrink: 0;
+}
+
+/* 開閉記号（6x5 等倍） */
+.sodenmir-caret {
+    width: 6px;
+    height: 5px;
+    flex-shrink: 0;
+    background: url('/assets/image/button/tab_triangle_down.png') no-repeat;
+    image-rendering: pixelated;
+}
+.sodenmir-group[open] > .sodenmir-group-summary .sodenmir-caret {
+    background-image: url('/assets/image/button/tab_triangle_up.png');
+}
+
+.sodenmir-group {
+    position: relative;
+}
+.sodenmir-group-panel {
+    position: absolute;
+    top: 110%;
+    right: 0;
+    min-width: 184px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 10px rgba(51, 51, 85, 0.2);
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+}
+.sodenmir-group-panel:empty {
+    display: none;
+}
+
+.sodenmir-row-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    text-decoration: none;
+    border-bottom: 1px dotted var(--border2);
+    font-family: 'MaruMonica', 'PixelMplus12', monospace;
+    font-size: 16px;
+    line-height: 16px;
+    color: var(--sub);
+}
+.sodenmir-row-item:last-child {
+    border-bottom: none;
+}
+.sodenmir-row-item:hover {
+    background-color: var(--panel2);
+    color: var(--text);
+}
+.sodenmir-row-item.active {
+    background-color: var(--text);
+    color: #ffffff;
+}
+.sodenmir-row-item.active .sodenmir-row-text {
+    color: #ffffff;
+}
+
+.sodenmir-row-icon {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    image-rendering: pixelated;
+    flex-shrink: 0;
+}
+
+/* 工事中バッジ（控えめで見やすいドット風 WIP ラベル） */
+.sodenmir-wip-badge {
+    display: inline-block;
+    margin-left: auto;
+    padding: 2px 4px;
+    font-family: var(--font-heading);
+    font-size: 8px;
+    line-height: 8px;
+    letter-spacing: 0;
+    color: var(--sub);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    flex-shrink: 0;
+    opacity: 0.85;
+}
+.sodenmir-row-item.is-wip .sodenmir-row-text {
+    opacity: 0.82;
+}
+.sodenmir-row-item.active .sodenmir-wip-badge {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+#sodenmir-mobile-toggle {
+    display: none;
+    align-items: center;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.85);
+    font-family: 'MaruMonica', 'PixelMplus12', monospace;
+    font-size: 16px;
+    line-height: 16px;
+    color: var(--sub);
+    cursor: pointer;
+}
+#sodenmir-mobile-toggle.open {
+    background: var(--text);
+    color: #ffffff;
+}
+
+/* BGM 再生ボタン（16px 等倍） */
+#sodenmir-bgm {
+    flex-shrink: 0;
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font-size: 0;
+    line-height: 0;
+}
+#sodenmir-bgm img {
+    display: block;
+    width: 16px;
+    height: 16px;
+    image-rendering: pixelated;
+}
+#sodenmir-topbar > #sodenmir-bgm {
+    margin-left: auto;
+    margin-right: 0;
+}
+
+#sodenmir-mobile-nav {
+    display: none;
+    flex-direction: column;
+    background: var(--bg);
+    border-bottom: 2px solid #A9D9D0;
+    font-family: 'MaruMonica', 'PixelMplus12', monospace;
+    line-height: 16px;
+}
+#sodenmir-mobile-nav.open {
+    display: flex;
+}
+#sodenmir-mobile-nav .sodenmir-row-item,
+#sodenmir-mobile-nav .sodenmir-group-summary {
+    border-bottom: 1px dotted var(--border2);
+}
+#sodenmir-mobile-nav .sodenmir-group-panel {
+    position: static;
+    box-shadow: none;
+    border: none;
+    border-top: 1px dotted var(--border2);
+}
+#sodenmir-mobile-nav .sodenmir-group-summary {
+    background: transparent;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+}
+
+@media (max-width: 720px) {
+    #sodenmir-nav {
+        display: none;
+    }
+    #sodenmir-mobile-toggle {
+        display: flex;
+    }
+}

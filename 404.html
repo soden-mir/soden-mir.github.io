@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>送電世界 - 404 Not Found</title>
+    <meta name="robots" content="noindex">
+
+    <!-- 共通 CSS 読込順（@import 禁止・並列 <link>） -->
+    <link rel="stylesheet" href="/assets/palette/palette.css">
+    <link rel="stylesheet" href="/core/theme.css">
+    <link rel="stylesheet" href="/core/base.css">
+
+    <script src="/core/site.js" defer></script>
+    <script src="/core/shell.js" defer></script>
+    <style>
+        .notfound-panel {
+            margin-top: 12px;
+        }
+        .notfound-code {
+            font-family: var(--font-heading);
+            font-size: 24px;
+            line-height: 24px;
+            color: var(--accent);
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+        .notfound-lead {
+            font-family: 'MaruMonica', var(--font-body);
+            font-size: 16px;
+            line-height: 20px;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+        .notfound-desc {
+            color: var(--sub);
+            margin-bottom: 12px;
+        }
+        .notfound-path {
+            display: inline-block;
+            padding: 4px 8px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-family: var(--font-mono);
+            color: var(--sub);
+            word-break: break-all;
+            margin-bottom: 12px;
+        }
+        .notfound-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="logo">ERROR<em>_404</em></div>
+        <div class="tagline">Page Not Found</div>
+    </header>
+
+    <main class="page-content">
+        <!-- 旧URLリダイレクト案内（resolveLegacyPath ヒット時に表示） -->
+        <section class="panel notfound-panel" id="legacy-redirect-view" hidden>
+            <div class="panel-head">REDIRECT</div>
+            <div class="panel-body">
+                <div class="notfound-code">MOVING...</div>
+                <p class="notfound-lead">旧URLから新しいページへ移動しています。</p>
+                <p class="notfound-desc">自動で移動しない場合は、下のボタンから開いてください。</p>
+                <div class="notfound-actions">
+                    <a class="btn" id="legacy-redirect-link" href="/">新しいページを開く</a>
+                    <a class="btn secondary" href="/">HOME へ戻る</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 通常の 404 Not Found 表示 -->
+        <section class="panel notfound-panel" id="notfound-view">
+            <div class="panel-head">STATUS: 404</div>
+            <div class="panel-body">
+                <div class="notfound-code">404 NOT FOUND</div>
+                <p class="notfound-lead">お探しのページは見つかりませんでした。</p>
+                <p class="notfound-desc">URL が変更されたか、ページが移動・削除された可能性があります。</p>
+                <div class="notfound-path" id="notfound-path" hidden></div>
+                <hr class="divider">
+                <div class="notfound-actions">
+                    <a class="btn" href="/">HOME へ戻る</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        (function () {
+            function run() {
+                var SITE = window.SODENMIR_SITE;
+                var pathEl = document.getElementById('notfound-path');
+                if (pathEl && location.pathname) {
+                    pathEl.textContent = location.pathname;
+                    pathEl.hidden = false;
+                }
+
+                if (!SITE || typeof SITE.resolveLegacyPath !== 'function') return;
+
+                var target = SITE.resolveLegacyPath(location.pathname);
+                if (target) {
+                    var redirectView = document.getElementById('legacy-redirect-view');
+                    var notfoundView = document.getElementById('notfound-view');
+                    var redirectLink = document.getElementById('legacy-redirect-link');
+
+                    if (redirectLink) redirectLink.href = target;
+                    if (notfoundView) notfoundView.hidden = true;
+                    if (redirectView) redirectView.hidden = false;
+
+                    location.replace(target);
+                }
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', run);
+            } else {
+                run();
+            }
+        })();
+    </script>
+</body>
+</html>

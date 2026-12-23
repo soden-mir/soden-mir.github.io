@@ -1,0 +1,31 @@
+{
+  "categoryOrder": ["16colors", "4x4colors", "legacy", "tonal"],
+  "categories": {
+    "16colors": { "name": "16 Colors" },
+    "4x4colors": { "name": "4x4 Colors" },
+    "legacy": { "name": "Legacy" },
+    "tonal": { "name": "Tonal" }
+  },
+  "palettes": {
+    "pico-8": { "name": "PICO-8", "order": 1 },
+    "sweetie-16": { "name": "Sweetie 16", "order": 2 },
+    "cyan-ruins": { "name": "CYAN//RUINS", "order": 3 },
+    "prides": { "name": "PRIDEs", "order": 4 },
+    "rainbow": { "name": "Rainbow", "order": 5 },
+    "galaxy-flame": { "name": "Galaxy Flame", "order": 6 },
+    "lost-century": { "name": "Lost Century", "order": 7 },
+    "pastel-pop": { "name": "Pastel Pop", "order": 8 },
+    "dusk": { "name": "Dusk", "order": 1 },
+    "fun": { "name": "Fun", "order": 2 },
+    "gray": { "name": "Gray", "order": 3 },
+    "nostalgia": { "name": "Nostalgia", "order": 4 },
+    "rain": { "name": "Rain", "order": 5 },
+    "apple": { "name": "APPLE", "order": 1 },
+    "cga": { "name": "CGA", "order": 2 },
+    "commodore-64": { "name": "Commodore 64", "order": 3 },
+    "msx": { "name": "MSX", "order": 4 },
+    "web-color": { "name": "Web Color", "order": 5 },
+    "grayscale": { "name": "Grayscale", "order": 1 },
+    "greenscale": { "name": "Greenscale", "order": 2 }
+  }
+}

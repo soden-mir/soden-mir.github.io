@@ -1,0 +1,309 @@
+/* ============================================================
+   TEXTALT — style.css
+
+   画面の骨格（シェル・左右タブのパネル・スライダー・セグメントボタン・
+   折り返し）は /alt.css が持っている。
+   ここに書くのは TEXTALT にしかない部品だけ：
+   トグルスイッチ、文字セット入力、AA の出力欄、PNG書き出し。
+   ============================================================ */
+
+
+/* ヘッダはスクロールしても残す → index.html の header に class="sticky"（theme.css） */
+
+/* ---- Preview ---- */
+/* 枠は絵の大きさに合わせて縮める（絵の横に余白の帯を出さない）。
+   絵の大きさは fitPreviewCanvas() が列の幅から決める */
+.preview-body {
+    width: fit-content;
+    max-width: 100%;
+    padding: 0;
+    background: var(--canvas-bg);
+    border: 1px solid var(--border);
+}
+
+/* ---- Controls ---- */
+.control-row { display: flex; flex-direction: column; gap: 2px; }
+.toggle-row { flex-direction: row; align-items: center; justify-content: space-between; }
+
+/* ラベルの字面は alt.css の .ctrl-label。右端に値を出すぶんの間隔だけ足す */
+.ctrl-label { gap: 6px; }
+
+.val-badge {
+    display: inline-block;
+    background: var(--bg);
+    border: none;
+    color: var(--text);
+    font-size: 12px;
+    line-height: 16px;
+    min-width: 32px;
+    text-align: right;
+    letter-spacing: 0;
+    font-family: var(--font-mono);
+}
+
+/* .slider は input[type=range]。見た目は alt.css が持っているので、
+   ここでは何も足さない（塗り分けの位置は main.js が直接指定する） */
+
+.hint { font-family: var(--font-body); font-size: 12px; line-height: 16px; color: var(--sub); letter-spacing: 1px; }
+
+/* ---- Toggle Switch ---- */
+.toggle-switch { cursor: pointer; }
+.toggle-switch input { display: none; }
+.toggle-track {
+    display: inline-flex;
+    width: 34px;
+    height: 14px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    position: relative;
+    transition: background 0.15s;
+}
+.toggle-thumb {
+    position: absolute;
+    top: 2px; left: 2px;
+    width: 8px; height: 8px;
+    background: var(--bg);
+    border-radius: 50%;
+    transition: transform 0.15s, background 0.15s;
+}
+.toggle-switch input:checked + .toggle-track {
+    background: var(--accent);
+    border-color: var(--accent2);
+}
+.toggle-switch input:checked + .toggle-track .toggle-thumb {
+    transform: translateX(20px);
+    background: var(--bg);
+}
+
+/* ---- Select / File input ----
+   select の見た目は alt.css。ファイル入力だけここで揃える */
+.file-input {
+    width: 100%;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 3px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    cursor: pointer;
+}
+.file-input::-webkit-file-upload-button {
+    background: var(--panel);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    border-radius: var(--radius);
+}
+
+/* ---- 小さめの副ボタン（文字セットのプリセット等） ---- */
+.btn-secondary {
+    background: var(--bg);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 4px 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: background 0.1s;
+}
+.btn-secondary:hover { background: var(--hover); }
+.btn-secondary:active { opacity: 0.85; }
+.control-row .btn-secondary + .btn-secondary { margin-left: 4px; }
+.control-row:has(.btn-secondary) { flex-direction: row; align-items: center; }
+
+/* ---- Char Textarea ---- */
+.char-textarea {
+    width: 100%;
+    min-height: 64px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 5px;
+    font-family: var(--font-mono);  /* 読み込んだフォントは JS が font-family / font-size / line-height を付ける */
+    font-size: 11px;
+    resize: vertical;
+    outline: none;
+    word-break: break-all;
+    white-space: pre-wrap;
+    line-height: 16px;
+}
+.char-textarea:focus { border-color: var(--accent); }
+.char-counter { font-size: 12px; line-height: 16px; color: var(--sub); text-align: right; letter-spacing: 1px; }
+
+/* ---- Grid Control（出力サイズの 縦 x 横 指定） ---- */
+.grid-control-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+    padding: 4px 0;
+}
+.grid-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.grid-cross { color: var(--sub); font-size: 12px; line-height: 16px; margin-bottom: 2px; }
+.number-spin {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+.spin-btn {
+    background: var(--panel);
+    color: var(--text);
+    border: none;
+    width: 24px;
+    height: 24px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    line-height: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.1s, background 0.1s;
+}
+.spin-btn:hover { color: var(--accent); background: var(--hover); }
+.spin-val {
+    width: 28px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--text);
+    background: var(--bg);
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+}
+
+/* ---- Status Bar ---- */
+.status-bar {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 4px 8px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--sub);
+    letter-spacing: 1px;
+}
+.status-bar.success { color: var(--accent); border-color: var(--accent); }
+.status-bar.error   { color: var(--danger); border-color: var(--danger); }
+
+/* ---- FONT ---- */
+[hidden] { display: none !important; }
+.control-row.col { flex-direction: column; align-items: stretch; }
+.font-row { display: flex; align-items: center; gap: 4px; }
+.font-smooth-cell { display: flex; flex-direction: column; gap: 8px; }
+.font-smooth-cell[hidden] { display: none; }
+#fontNameLabel { word-break: break-all; }
+
+/* ---- Preview Canvas ---- */
+#previewCanvas {
+    /* 幅・高さは fitPreviewCanvas() が「実ピクセル ÷ n」で付ける */
+    display: block;
+    background: var(--canvas-bg);
+    image-rendering: pixelated;
+}
+
+/* ---- Output Panel ---- */
+.output-panel { height: 100%; width: 100%; display: flex; flex-direction: column; }
+/* 絵は枠の中央。flex + margin:auto なら、枠より大きいときは端が切れずにスクロールできる */
+.output-body {
+    flex: 1;
+    min-height: 0;
+    padding: 0;
+    background: var(--output-bg);  /* renderOutput() が COLOR の BG に合わせる */
+    overflow: auto;
+    max-height: calc(100vh - 80px);
+    max-height: calc(100dvh - 80px);
+    display: flex;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+/* 出力欄の見出し。タブを右端に寄せるためだけの行 */
+.output-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 5px;
+}
+.output-title {
+    font-family: var(--font-heading);
+    font-size: 8px;
+    line-height: 8px;
+    letter-spacing: 2px;
+    color: var(--accent);
+}
+
+/* 出力キャンバス：実ピクセル等倍（幅・高さは指定しない）。はみ出しは .output-body がスクロール */
+#outputCanvas {
+    display: block;
+    flex: none;
+    margin: auto;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
+}
+
+/* モバイル幅：見出しを消し、ボタンだけ右に寄せる */
+@media (max-width: 560px) {
+    .output-title { display: none; }
+    .output-panel-header { justify-content: flex-end; }
+}
+
+/* ---- 左タブ：2カラム（/alt.css のコメントの形） ---- */
+#panelLeft {
+    width: min(560px, 100%);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 14px;
+    align-content: start;
+}
+@media (max-width: 600px) {
+    #panelLeft { grid-template-columns: 1fr; }
+}
+#panelLeft .char-textarea { width: 100%; box-sizing: border-box; }
+
+/* ---- Export PNG ---- */
+.color-picker-row { display: flex; align-items: center; gap: 8px; }
+.color-field { display: flex; align-items: center; gap: 4px; }
+.color-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+    border-radius: var(--radius);
+}
+.color-input {
+    width: 32px;
+    height: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1px;
+    cursor: pointer;
+    background: var(--bg);
+}
+.export-status { font-size: 12px; line-height: 16px; color: var(--sub); min-height: 16px; letter-spacing: 1px; }
+.export-status.ok  { color: var(--accent); }
+.export-status.err { color: var(--danger); }

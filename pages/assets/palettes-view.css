@@ -1,0 +1,317 @@
+/* ============================================================
+   ASSETS — IMAGES / PALETTES タブ切替 & パレット色番号見本帳
+   ============================================================ */
+
+/* ── ヘッダ右側のタブ切替 ── */
+.assets-tabs {
+    margin-left: auto;
+    display: flex;
+    gap: 6px;
+}
+
+.assets-tab {
+    font-family: var(--font-heading);
+    font-size: 8px;
+    line-height: 16px;
+    letter-spacing: 2px;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--sub);
+    cursor: pointer;
+    transition: background 0.1s, color 0.1s, border-color 0.1s;
+}
+.assets-tab:hover {
+    background: var(--panel2);
+    color: var(--text);
+}
+.assets-tab.active {
+    background: var(--accent);
+    border-color: var(--accent2);
+    color: #fff;
+}
+
+.assets-panel[hidden] {
+    display: none;
+}
+
+/* ── パレット見本帳シェル ── */
+.palettes-shell {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.palettes-toolbar {
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.palettes-toolbar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.palettes-heading-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.palettes-head-icon {
+    box-sizing: content-box;
+    width: 32px;
+    height: 32px;
+    image-rendering: pixelated;
+    background: #fff;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.palettes-title {
+    font-family: var(--font-heading);
+    font-size: 16px;
+    line-height: 16px;
+    letter-spacing: 2px;
+    color: var(--accent);
+}
+
+.palettes-sub {
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--sub);
+    margin-top: 2px;
+}
+
+/* ── コピー形式切り替え ── */
+.palettes-copy-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.palettes-ctrl-label {
+    font-family: var(--font-heading);
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: var(--sub);
+    margin-right: 4px;
+}
+
+.pal-mode-btn {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    padding: 4px 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--sub);
+    cursor: pointer;
+    transition: background 0.1s, color 0.1s;
+}
+.pal-mode-btn:hover {
+    background: var(--panel2);
+    color: var(--text);
+}
+.pal-mode-btn.active {
+    background: var(--accent);
+    border-color: var(--accent2);
+    color: #fff;
+}
+
+/* ── カテゴリフィルタ & ステータスバー ── */
+.palettes-filter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 8px;
+    border-top: 1px dotted var(--border2);
+}
+
+.palettes-cat-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.pal-cat-pill {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    padding: 3px 9px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--sub);
+    cursor: pointer;
+}
+.pal-cat-pill:hover {
+    background: var(--panel2);
+    color: var(--text);
+}
+.pal-cat-pill.active {
+    background: var(--text);
+    border-color: var(--text);
+    color: #fff;
+}
+
+.palettes-hover-info {
+    min-width: 240px;
+    text-align: center;
+    transition: border-color 0.1s, color 0.1s;
+}
+.palettes-hover-info.copied {
+    border-color: var(--success);
+    color: var(--success2);
+    background: var(--hover);
+}
+
+/* ── パレットカード一覧 ── */
+.palettes-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 14px;
+    align-items: start;
+}
+
+.palette-card {
+    overflow: hidden;
+}
+
+.palette-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 12px;
+    background: var(--panel2);
+    border-bottom: 1px solid var(--border);
+}
+
+.palette-card-title-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+    flex-wrap: wrap;
+}
+
+.palette-card-name {
+    font-family: var(--font-heading);
+    font-size: 16px;
+    line-height: 16px;
+    color: var(--text);
+}
+
+.palette-card-id {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--sub);
+}
+
+.palette-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.palette-src-preview {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    height: 16px;
+    width: auto;
+    border: 1px solid var(--border);
+    background: #fff;
+    display: block;
+}
+
+.palette-card-body {
+    padding: 12px;
+    background: var(--bg);
+}
+
+/* ── スウォッチグリッド（0始まり番号付き） ── */
+.palette-swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+    gap: 6px;
+}
+
+.palette-swatch {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px;
+    padding: 6px 4px 4px;
+    border: 1px solid rgba(0, 0, 0, 0.22);
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-family: var(--font-mono);
+    transition: transform 0.08s, box-shadow 0.08s;
+    text-align: center;
+}
+
+.palette-swatch:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 0 rgba(51, 51, 85, 0.28);
+    z-index: 1;
+}
+
+.palette-swatch:active {
+    transform: translateY(0);
+}
+
+.palette-swatch.just-copied {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+.swatch-index {
+    font-size: 12px;
+    line-height: 14px;
+    font-weight: normal;
+}
+
+.swatch-hex {
+    font-size: 10px;
+    line-height: 12px;
+    letter-spacing: 0;
+    opacity: 0.9;
+}
+
+.palette-swatch.is-dark {
+    color: #ffffff;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+}
+
+.palette-swatch.is-light {
+    color: #111122;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+@media (max-width: 720px) {
+    .assets-tabs {
+        margin-left: 0;
+        width: 100%;
+    }
+    .palettes-list {
+        grid-template-columns: 1fr;
+    }
+}

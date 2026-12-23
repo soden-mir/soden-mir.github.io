@@ -1,0 +1,74 @@
+{
+  "kinds": {
+    "font": { "label": "Fonts" },
+    "shape": { "label": "Shapes" },
+    "symbol": { "label": "Symbols" }
+  },
+  "sheets": {
+    "8x8_font_en-letter-and-num": { "label": "EN Letters & Numbers" },
+    "8x8_font_en-pseudominster": { "label": "EN Pseudominster" },
+    "8x8_font_en-symbols": { "label": "EN Symbols" },
+    "8x8_font_jp-hiragana": { "label": "JP Hiragana" },
+    "8x8_font_jp-katakana": { "label": "JP Katakana" },
+    "8x8_font_tenoglyph-magic": { "label": "TenoGlyph Magic" },
+    "8x8_font_tenotext": {
+      "label": "TenoText 8x8",
+      "layout": "unicode-16x16",
+      "unicodePage": "0x00"
+    },
+    "8x11_font_tenotext-25xx": {
+      "label": "TenoText 8x11 (U+25xx)",
+      "layout": "unicode-16x16",
+      "unicodePage": "0x25"
+    },
+    "8x11_font_tenotext-cool": {
+      "label": "TenoText 8x11 COOL",
+      "layout": "unicode-16x16",
+      "unicodePage": "0x00"
+    },
+    "8x11_font_tenotext-pop": {
+      "label": "TenoText 8x11 POP",
+      "layout": "unicode-16x16",
+      "unicodePage": "0x00"
+    },
+    "8x8_shape_basic-shapes": { "label": "Basic Shapes" },
+    "8x8_shape_circles": { "label": "Circles" },
+    "8x8_shape_default": { "label": "Default" },
+    "8x8_shape_dithering": { "label": "Dithering" },
+    "8x8_shape_ruled-line": { "label": "Ruled Line" },
+    "8x8_shape_stained-glass": { "label": "Stained Glass" },
+    "8x8_symbol_arrows": { "label": "Arrows" },
+    "8x8_symbol_game-icons": { "label": "Game Icons" }
+  },
+  "unicodeFonts": [
+    {
+      "id": "tenotext-8x8",
+      "name": "TenoText 8x8",
+      "cellW": 8,
+      "cellH": 8,
+      "pages": {
+        "0x00": "8x8_font_tenotext"
+      }
+    },
+    {
+      "id": "tenotext-8x11-cool",
+      "name": "TenoText 8x11 COOL",
+      "cellW": 8,
+      "cellH": 11,
+      "pages": {
+        "0x00": "8x11_font_tenotext-cool",
+        "0x25": "8x11_font_tenotext-25xx"
+      }
+    },
+    {
+      "id": "tenotext-8x11-pop",
+      "name": "TenoText 8x11 POP",
+      "cellW": 8,
+      "cellH": 11,
+      "pages": {
+        "0x00": "8x11_font_tenotext-pop",
+        "0x25": "8x11_font_tenotext-25xx"
+      }
+    }
+  ]
+}

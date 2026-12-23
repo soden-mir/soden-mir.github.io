@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>送電世界 - HOME</title>
+    <meta name="description" content="てのくんの個人サイト:WEBツール・詩・フォント配布など">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="送電世界 - HOME">
+    <meta property="og:description" content="てのくんの個人サイト:WEBツール・詩・フォント配布など">
+    <meta property="og:image" content="https://soden-mir.github.io/assets/image/brand/ogp.png">
+    <meta property="og:url" content="https://soden-mir.github.io/">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- 共通 CSS 読込順（@import 禁止・並列 <link>） -->
+    <link rel="stylesheet" href="/assets/palette/palette.css">
+    <link rel="stylesheet" href="/core/theme.css">
+    <link rel="stylesheet" href="/core/base.css">
+    <link rel="stylesheet" href="/home/style.css">
+
+    <script src="/core/site.js" defer></script>
+    <script src="/core/shell.js" defer></script>
+    <script type="module" src="/home/js/main.js"></script>
+</head>
+<body data-view-mode="ring">
+    <div id="home-bg" aria-hidden="true">
+        <div class="home-bg-hall"></div>
+        <div class="home-bg-grid"></div>
+    </div>
+
+    <main class="selector-viewport">
+        <!-- どのモードでも位置が固定される上段コントロールバー -->
+        <header class="top-control-bar" id="top-control-bar">
+            <div class="top-control-inner">
+                <div class="mode-switcher" id="mode-switcher" role="tablist" aria-label="表示モード">
+                    <button type="button" class="mode-tab is-active" data-view-mode="ring" role="tab" aria-selected="true">
+                        <img class="mode-tab-icon" src="/assets/image/icon/reload.png" width="16" height="16" alt="">
+                        <span>リング</span>
+                    </button>
+                    <button type="button" class="mode-tab" data-view-mode="cards" role="tab" aria-selected="false">
+                        <img class="mode-tab-icon" src="/assets/image/icon/software.png" width="16" height="16" alt="">
+                        <span>カード一覧</span>
+                    </button>
+                    <button type="button" class="mode-tab" data-view-mode="guides" role="tab" aria-selected="false">
+                        <img class="mode-tab-icon" src="/assets/image/icon/text.png" width="16" height="16" alt="">
+                        <span>説明一覧</span>
+                    </button>
+                </div>
+
+                <nav class="cat-filters" id="cat-filters" role="tablist" aria-label="カテゴリー">
+                    <button type="button" class="cat-tab is-active" data-filter="all" role="tab" aria-selected="true">
+                        <img class="cat-tab-icon" src="/assets/image/button/button_check.png" width="16" height="16" alt="">
+                        <span>ALL</span>
+                        <span class="cat-count">21</span>
+                    </button>
+                    <button type="button" class="cat-tab" data-filter="profiles" role="tab" aria-selected="false">
+                        <img class="cat-tab-icon" src="/assets/image/icon/profile.png" width="16" height="16" alt="">
+                        <span>PROFILE</span>
+                        <span class="cat-count">1</span>
+                    </button>
+                    <button type="button" class="cat-tab" data-filter="tools" role="tab" aria-selected="false">
+                        <img class="cat-tab-icon" src="/assets/image/icon/tools.png" width="16" height="16" alt="">
+                        <span>TOOLS</span>
+                        <span class="cat-count">7</span>
+                    </button>
+                    <button type="button" class="cat-tab" data-filter="games" role="tab" aria-selected="false">
+                        <img class="cat-tab-icon" src="/assets/image/icon/games.png" width="16" height="16" alt="">
+                        <span>GAMES</span>
+                        <span class="cat-count">3</span>
+                    </button>
+                    <button type="button" class="cat-tab" data-filter="sandbox" role="tab" aria-selected="false">
+                        <img class="cat-tab-icon" src="/assets/image/icon/sandbox.png" width="16" height="16" alt="">
+                        <span>SANDBOX</span>
+                        <span class="cat-count">1</span>
+                    </button>
+                    <button type="button" class="cat-tab" data-filter="works" role="tab" aria-selected="false">
+                        <img class="cat-tab-icon" src="/assets/image/icon/folder.png" width="16" height="16" alt="">
+                        <span>WORKS</span>
+                        <span class="cat-count">6</span>
+                    </button>
+                    <button type="button" class="cat-tab" data-filter="others" role="tab" aria-selected="false">
+                        <img class="cat-tab-icon" src="/assets/image/icon/folder.png" width="16" height="16" alt="">
+                        <span>OTHER</span>
+                        <span class="cat-count">3</span>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- 下部ワークスペース -->
+        <div class="mode-workspace" id="mode-workspace">
+            <!-- リング ＆ カード一覧 共有ステージ -->
+            <div class="selector-main" id="selector-main">
+                <svg class="connector-lines" id="connector-lines" data-card="profiles" aria-hidden="true">
+                    <line class="conn-line" id="conn-line-top" vector-effect="non-scaling-stroke" />
+                    <line class="conn-line" id="conn-line-bottom" vector-effect="non-scaling-stroke" />
+                </svg>
+
+                <section class="ring-stage" id="ring-stage" tabindex="0" aria-label="ページセレクター">
+                    <div class="ring-cards-layer" id="ring-cards-layer"></div>
+                </section>
+
+                <article class="desc-card" id="desc-card" data-card="profiles" aria-live="polite">
+                    <button type="button" class="desc-mascot" id="desc-mascot" aria-label="てのくん">
+                        <img src="/assets/image/avatar/tenokun_tachie.gif" width="100" height="80" alt="てのくん">
+                    </button>
+                    <div class="desc-card-inner" id="desc-card-inner">
+                        <header class="desc-header">
+                            <img class="desc-icon" id="desc-icon" src="/assets/image/icon/profile.png" width="32" height="32" alt="">
+                            <div class="desc-titles">
+                                <h1 class="desc-jp" id="desc-jp">プロフィール</h1>
+                                <p class="desc-en" id="desc-en">PROFILE</p>
+                            </div>
+                            <span class="desc-wip-badge" id="desc-wip-badge" hidden>WIP</span>
+                        </header>
+
+                        <div class="desc-body">
+                            <p class="desc-lead" id="desc-lead">てのくんについて</p>
+                            <p class="desc-text" id="desc-text"></p>
+                        </div>
+
+                        <div class="desc-actions">
+                            <a class="desc-open-btn" id="desc-open-btn" href="/pages/profile/">
+                                <span>このページを開く</span>
+                                <span class="desc-open-arrow" aria-hidden="true">→</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- 説明一覧ビュー -->
+            <section class="guides-view" id="guides-view" hidden aria-label="説明一覧"></section>
+        </div>
+
+        <footer class="home-footer">
+            <span>Micromochi_Teno's website</span>
+            <span>hosted on GitHub Pages</span>
+        </footer>
+    </main>
+</body>
+</html>

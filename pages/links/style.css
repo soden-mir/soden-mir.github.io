@@ -1,0 +1,71 @@
+#link-list-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.link-item {
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+}
+
+.link-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.link-icon {
+    box-sizing: content-box;   /* 中身が 32px（16x16 の icons の 2 倍） */
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    border: 1px solid var(--border);
+    background-color: var(--bg);
+    border-radius: var(--radius);
+    flex-shrink: 0;
+}
+
+.link-title {
+    font-family: 'TenoText 8x8', var(--font-mono);
+    font-size: 16px;
+    letter-spacing: 1px;
+    color: var(--accent);
+    margin-right: auto;
+}
+
+.link-button {
+    display: inline-block;
+    padding: 5px 12px;
+    background-color: var(--accent);
+    border: 1px solid var(--accent2);
+    border-radius: var(--radius);
+    color: #fff;
+    text-decoration: none;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background-color 0.1s;
+}
+
+.link-button:hover {
+    background-color: var(--accent2);
+    text-decoration: none;
+}
+
+.link-button:active {
+    opacity: 0.85;
+}
+
+.link-desc {
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--sub);
+    margin-left: 44px;
+    white-space: pre-wrap;
+}
