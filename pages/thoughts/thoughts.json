@@ -9,6 +9,14 @@
   ],
   "entries": [
     {
+      "id": "industrial_magic_mod",
+      "category": "thoughts",
+      "color": "#b74",
+      "titleJa": "工業の残骸を魔術にするMOD、という妄想。",
+      "titleEn": "A Daydream of a Mod That Turns Industrial Remnants Into Magic.",
+      "file": "data/industrial_magic_mod.txt"
+    },
+    {
       "id": "leveling_stay",
       "category": "thoughts",
       "color": "#69c",

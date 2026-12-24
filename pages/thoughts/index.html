@@ -31,7 +31,7 @@
     <div class="tagline">The words I blurted out</div>
 </header>
 
-<div class="page-content wide" id="reader-app" data-src="thoughts.json" data-list-key="entries" data-storage-key="sodenmir.thoughts.textSize">
+<div class="page-content wide" id="reader-app" data-src="thoughts.json" data-list-key="entries" data-storage-key="sodenmir.thoughts.textSize" data-wrap-storage-key="sodenmir.thoughts.wrap">
     <div id="poem-container">
 
         <aside id="poem-list-side">
@@ -48,11 +48,19 @@
                         <div class="t-en">from the index on the left</div>
                     </div>
                 </div>
-                <div class="size-ctrl">
-                    <span class="size-label">TEXT</span>
-                    <button type="button" class="size-btn" data-size="s">S</button>
-                    <button type="button" class="size-btn" data-size="m">M</button>
-                    <button type="button" class="size-btn" data-size="l">L</button>
+                <div class="reader-ctrls">
+                    <div class="ctrl-group wrap-ctrl">
+                        <span class="size-label">WRAP</span>
+                        <button type="button" class="size-btn wrap-btn" data-wrap="20">20</button>
+                        <button type="button" class="size-btn wrap-btn" data-wrap="60">60</button>
+                        <button type="button" class="size-btn wrap-btn" data-wrap="full">FULL</button>
+                    </div>
+                    <div class="ctrl-group size-ctrl">
+                        <span class="size-label">TEXT</span>
+                        <button type="button" class="size-btn" data-size="s">S</button>
+                        <button type="button" class="size-btn" data-size="m">M</button>
+                        <button type="button" class="size-btn" data-size="l">L</button>
+                    </div>
                 </div>
             </div>
 

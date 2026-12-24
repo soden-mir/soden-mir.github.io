@@ -7,6 +7,8 @@
 
     const TEXT_SIZES = { s: 15, m: 18, l: 22 };
     const DEFAULT_SIZE = 'm';
+    const WRAP_WIDTHS = { '20': '20em', '60': '60em', 'full': '100%' };
+    const DEFAULT_WRAP = '60';
     const FOLDER_ICON = '/assets/image/icon/folder.png';
 
     function makeError(message) {
@@ -21,6 +23,7 @@
         const dataSrc = appEl.dataset.src || 'poems.json';
         const listKey = appEl.dataset.listKey || 'poems';
         const storageKey = appEl.dataset.storageKey || 'sodenmir.poem.textSize';
+        const wrapStorageKey = appEl.dataset.wrapStorageKey || (storageKey.replace(/\.textSize$/, '') + '.wrap');
 
         const els = {
             index: document.getElementById('poem-index'),
@@ -38,7 +41,7 @@
         let currentId = null;
 
         function setupSizeButtons() {
-            const buttons = document.querySelectorAll('.size-btn');
+            const buttons = document.querySelectorAll('.size-btn[data-size]');
             let saved = null;
             try { saved = localStorage.getItem(storageKey); } catch (e) { /* プライベートモード等 */ }
             const initial = TEXT_SIZES[saved] ? saved : DEFAULT_SIZE;
@@ -50,6 +53,22 @@
             };
 
             buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.size)));
+            apply(initial);
+        }
+
+        function setupWrapButtons() {
+            const buttons = document.querySelectorAll('.wrap-btn[data-wrap]');
+            let saved = null;
+            try { saved = localStorage.getItem(wrapStorageKey); } catch (e) { /* プライベートモード等 */ }
+            const initial = WRAP_WIDTHS[saved] ? saved : DEFAULT_WRAP;
+
+            const apply = (key) => {
+                document.documentElement.style.setProperty('--poem-wrap', WRAP_WIDTHS[key]);
+                buttons.forEach((b) => b.classList.toggle('active', b.dataset.wrap === key));
+                try { localStorage.setItem(wrapStorageKey, key); } catch (e) { /* 保存不可でも表示は続行 */ }
+            };
+
+            buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.wrap)));
             apply(initial);
         }
 
@@ -160,6 +179,7 @@
         }
 
         setupSizeButtons();
+        setupWrapButtons();
 
         let data;
         try {
